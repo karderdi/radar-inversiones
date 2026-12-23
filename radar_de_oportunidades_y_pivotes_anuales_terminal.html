@@ -1,0 +1,1510 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Terminal de Inversión — Pivotes Anuales S1–S5, RSI & Salud</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            surface: {
+              950: '#060911',
+              900: '#0c1220',
+              850: '#121a2d',
+              800: '#182238',
+              700: '#243252',
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #0c1220; }
+    ::-webkit-scrollbar-thumb { background: #243252; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #334670; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-surface-950 text-slate-100 font-sans antialiased min-h-screen selection:bg-emerald-500/30 selection:text-emerald-200">
+  <div id="app" class="max-w-[1440px] mx-auto px-3 sm:px-6 lg:px-8 py-5 space-y-5">
+
+    <!-- ENCABEZADO SUPERIOR -->
+    <header class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 bg-surface-900/95 border border-surface-700/80 rounded-2xl p-5 shadow-xl">
+      <div class="space-y-1">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            Terminal Pivotes Anuales S1–S5
+          </span>
+          <span class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-medium bg-sky-500/15 text-sky-300 border border-sky-500/30">
+            Universo Curado · ~80 Activos Clave
+          </span>
+        </div>
+        <h1 class="text-xl sm:text-2xl lg:text-3xl font-bold tracking-tight text-white">
+          Radar de Oportunidades y Salud Financiera
+        </h1>
+        <p class="text-xs sm:text-sm text-slate-400 max-w-3xl">
+          Monitorea <strong class="text-slate-200">Dividend Kings</strong>, los <strong class="text-slate-200">11 ETFs sectoriales</strong>, <strong class="text-slate-200">Dow 30</strong>, <strong class="text-slate-200">Euro Stoxx 50</strong>, <strong class="text-slate-200">Cripto</strong> e <strong class="text-slate-200">Importados de Finviz</strong> con cálculo exacto por soporte y salud.
+        </p>
+      </div>
+
+      <!-- Acciones principales -->
+      <div class="flex flex-wrap items-center gap-2">
+        <button
+          id="btnOpenBatchModal"
+          type="button"
+          class="inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-indigo-500 hover:bg-indigo-400 text-white transition shadow-lg shadow-indigo-500/20 cursor-pointer"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+          </svg>
+          Importar Lote
+        </button>
+
+        <button
+          id="btnOpenAddModal"
+          type="button"
+          class="inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition shadow-lg shadow-emerald-500/20 cursor-pointer"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+          </svg>
+          Agregar Activo
+        </button>
+
+        <button
+          id="btnOpenSettingsModal"
+          type="button"
+          class="inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium bg-surface-800 hover:bg-surface-700 text-slate-200 border border-surface-700 transition cursor-pointer"
+        >
+          <svg class="w-4 h-4 text-slate-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
+          Configuración API
+        </button>
+      </div>
+    </header>
+
+    <!-- NOTIFICACIÓN / TOAST -->
+    <div id="toastBanner" class="hidden rounded-xl px-4 py-3 text-xs sm:text-sm font-medium border transition-all flex items-center justify-between gap-3">
+      <span id="toastMessage"></span>
+      <button id="btnCloseToast" type="button" class="text-xs opacity-75 hover:opacity-100 underline cursor-pointer">Cerrar</button>
+    </div>
+
+    <!-- PANEL SUPERIOR: CAPITAL Y ESTRATEGIA -->
+    <section class="bg-surface-900/95 border border-surface-700/80 rounded-2xl p-5 shadow-xl space-y-4">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 border-b border-surface-800 pb-4">
+        <div>
+          <h2 class="text-base sm:text-lg font-semibold text-white">1. Capital Disponible y Estrategia de Asignación</h2>
+          <p class="text-xs text-slate-400">
+            Cambia tu capital para recalcular segmentos y escalones S1–S5. S4+S5 forman tu <strong class="text-amber-300">Reserva Estratégica de Crisis (35%)</strong>.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5 bg-surface-850 border border-surface-700 rounded-xl px-3.5 py-2.5 w-full lg:w-auto">
+          <label for="capitalInput" class="text-xs font-medium text-slate-300 whitespace-nowrap">Capital (USD):</label>
+          <div class="flex items-center flex-1 sm:flex-none sm:w-32">
+            <span class="text-emerald-400 font-bold text-base mr-1">$</span>
+            <input
+              id="capitalInput"
+              type="number"
+              min="10"
+              step="10"
+              value="1000"
+              class="w-full bg-transparent text-white font-bold text-lg focus:outline-none"
+            />
+          </div>
+          <div class="flex items-center gap-1">
+            <button type="button" data-quick-capital="500" class="quick-cap-btn px-2 py-1 text-xs rounded-lg bg-surface-800 hover:bg-surface-700 text-slate-300 transition cursor-pointer">$500</button>
+            <button type="button" data-quick-capital="1000" class="quick-cap-btn px-2 py-1 text-xs rounded-lg bg-surface-800 hover:bg-surface-700 text-slate-300 transition cursor-pointer">$1,000</button>
+            <button type="button" data-quick-capital="2500" class="quick-cap-btn px-2 py-1 text-xs rounded-lg bg-surface-800 hover:bg-surface-700 text-slate-300 transition cursor-pointer">$2,500</button>
+            <button type="button" data-quick-capital="5000" class="quick-cap-btn px-2 py-1 text-xs rounded-lg bg-surface-800 hover:bg-surface-700 text-slate-300 transition cursor-pointer">$5,000</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5 Segmentos -->
+      <div id="segmentCardsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3"></div>
+
+      <!-- Escalones S1-S5 + Colchón de Crisis -->
+      <div class="bg-surface-850/90 border border-surface-800 rounded-xl p-4 space-y-3">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">
+            Distribución por Soporte Pivote Anual (S1–S5)
+          </span>
+          <div id="crisisReserveBadge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold bg-amber-500/15 text-amber-300 border border-amber-500/30">
+            Reserva Estratégica (S4+S5 · 35%): <span id="crisisReserveAmount">$350.00</span>
+          </div>
+        </div>
+        <div id="globalSupportBreakdown" class="grid grid-cols-2 sm:grid-cols-5 gap-2.5"></div>
+      </div>
+    </section>
+
+    <!-- PESTAÑAS DE NAVEGACIÓN POR UNIVERSO -->
+    <nav class="bg-surface-900/95 border border-surface-700/80 rounded-2xl p-2 shadow-xl overflow-x-auto no-scrollbar">
+      <div id="universeTabs" class="flex items-center gap-1.5 min-w-max"></div>
+    </nav>
+
+    <!-- ZONA PRINCIPAL: TABLA RADAR + CALCULADORA DE ORDEN -->
+    <div class="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
+
+      <!-- TABLA / RADAR (8 cols en XL) -->
+      <section class="xl:col-span-8 bg-surface-900/95 border border-surface-700/80 rounded-2xl p-4 sm:p-5 shadow-xl space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+          <div>
+            <h2 id="activeTabHeading" class="text-base sm:text-lg font-semibold text-white">Todas / Radar</h2>
+            <p id="activeTabSubtext" class="text-xs text-slate-400">
+              Haz clic en cualquier fila para abrir el desglose S1–S5 y editar pivotes.
+            </p>
+          </div>
+
+          <label class="inline-flex items-center gap-2.5 bg-surface-850 border border-surface-700 hover:border-emerald-500/50 rounded-xl px-3.5 py-2 cursor-pointer select-none transition">
+            <input id="onlyOpportunitiesToggle" type="checkbox" class="sr-only peer" />
+            <div class="w-9 h-5 bg-surface-700 rounded-full peer peer-checked:bg-emerald-500 relative transition-colors after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:after:translate-x-4"></div>
+            <span class="text-xs font-medium text-slate-200">
+              Solo oportunidades (<span class="text-emerald-400 font-semibold">RSI &lt; 40</span> o Cerca &lt;3%)
+            </span>
+          </label>
+        </div>
+
+        <!-- Filtros de búsqueda y ordenamiento -->
+        <div class="flex flex-col sm:flex-row gap-2.5">
+          <div class="relative flex-1">
+            <input
+              id="searchInput"
+              type="text"
+              placeholder="Buscar por ticker o nombre (ej. KO, XLE, ASML, BTC)..."
+              class="w-full bg-surface-850 border border-surface-700 focus:border-emerald-500 rounded-xl pl-3.5 pr-3 py-2 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none"
+            />
+          </div>
+
+          <select
+            id="segmentFilterSelect"
+            class="bg-surface-850 border border-surface-700 focus:border-emerald-500 rounded-xl px-3 py-2 text-xs sm:text-sm text-slate-200 focus:outline-none cursor-pointer"
+          >
+            <option value="ALL">Todos los segmentos</option>
+            <option value="Large Cap">Large Cap (35%)</option>
+            <option value="Mid Cap">Mid Cap (20%)</option>
+            <option value="Small Cap">Small Cap (10%)</option>
+            <option value="Dividend Kings">Dividend Kings (15%)</option>
+            <option value="ETFs & Cripto">ETFs &amp; Cripto (20%)</option>
+          </select>
+
+          <select
+            id="sortBySelect"
+            class="bg-surface-850 border border-surface-700 focus:border-emerald-500 rounded-xl px-3 py-2 text-xs sm:text-sm text-slate-200 focus:outline-none cursor-pointer"
+          >
+            <option value="proximity">Orden: Más cerca de soporte</option>
+            <option value="order_desc">Orden: Mayor compra ($)</option>
+            <option value="health_desc">Orden: Mayor salud (5 → 1)</option>
+            <option value="rsi_asc">Orden: Menor RSI primero</option>
+            <option value="ticker_asc">Orden: Ticker (A–Z)</option>
+          </select>
+        </div>
+
+        <!-- Contador -->
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400 px-1">
+          <span id="radarSummaryText">Cargando activos...</span>
+          <div class="flex items-center gap-3">
+            <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-emerald-400"></span>En Soporte</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-amber-400"></span>Cerca &lt;3%</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-slate-500"></span>Lejos</span>
+          </div>
+        </div>
+
+        <!-- Tabla responsiva -->
+        <div class="overflow-x-auto rounded-xl border border-surface-800">
+          <table class="w-full text-left border-collapse min-w-[900px]">
+            <thead>
+              <tr class="bg-surface-850 text-slate-400 text-[11px] uppercase tracking-wider border-b border-surface-800">
+                <th class="py-3 px-3">Ticker</th>
+                <th class="py-3 px-2.5">Nombre</th>
+                <th class="py-3 px-2.5">Segmento</th>
+                <th class="py-3 px-2.5">Salud (1–5)</th>
+                <th class="py-3 px-2.5">RSI</th>
+                <th class="py-3 px-2.5">Precio Actual</th>
+                <th class="py-3 px-2.5">Soporte</th>
+                <th class="py-3 px-2.5">Dist. %</th>
+                <th class="py-3 px-2.5">Estado</th>
+                <th class="py-3 px-3 text-right">Orden ($)</th>
+              </tr>
+            </thead>
+            <tbody id="assetsTableBody" class="divide-y divide-surface-800/75 text-xs sm:text-sm"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- CALCULADORA DE ORDEN Y DETALLE (4 cols en XL) -->
+      <aside id="orderCalculatorCard" class="xl:col-span-4 bg-surface-900/95 border border-surface-700/80 rounded-2xl p-4 sm:p-5 shadow-xl space-y-4">
+        <div class="flex items-center justify-between border-b border-surface-800 pb-3">
+          <div>
+            <h2 class="text-base sm:text-lg font-semibold text-white">3. Calculadora y Pivotes S1–S5</h2>
+            <p class="text-xs text-slate-400">Edita pivotes en línea o revisa el cálculo exacto</p>
+          </div>
+          <span id="calcBadgeSegment" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+            --
+          </span>
+        </div>
+
+        <div id="calculatorContent" class="space-y-4"></div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- MODAL IMPORTADOR RÁPIDO DE LOTES -->
+  <div id="batchModal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-surface-900 border border-surface-700 rounded-2xl w-full max-w-xl p-6 shadow-2xl space-y-4 my-auto">
+      <div class="flex items-center justify-between border-b border-surface-800 pb-3">
+        <div>
+          <h3 class="text-lg font-bold text-white">Importador Rápido de Lotes (Finviz)</h3>
+          <p class="text-xs text-slate-400">Pega varios tickers y se agregarán en la pestaña <strong class="text-slate-200">Importados / Personal</strong>.</p>
+        </div>
+        <button id="btnCloseBatchModal" type="button" class="text-slate-400 hover:text-white text-xl leading-none cursor-pointer">&times;</button>
+      </div>
+
+      <form id="batchForm" class="space-y-4">
+        <div>
+          <label for="batchTickersInput" class="block text-xs font-medium text-slate-300 mb-1.5">
+            Tickers (separados por coma, espacio o salto de línea)
+          </label>
+          <textarea
+            id="batchTickersInput"
+            rows="4"
+            required
+            placeholder="Ejemplo: PYPL, PINS, RBRK, ZG&#10;o uno por línea..."
+            class="w-full bg-surface-850 border border-surface-700 focus:border-indigo-500 rounded-xl px-3.5 py-2.5 text-sm text-white uppercase placeholder:normal-case placeholder-slate-500 focus:outline-none"
+          ></textarea>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label for="batchSegmentSelect" class="block text-xs font-medium text-slate-300 mb-1">Segmento</label>
+            <select id="batchSegmentSelect" class="w-full bg-surface-850 border border-surface-700 rounded-xl px-3 py-2 text-sm text-white focus:border-indigo-500 focus:outline-none cursor-pointer">
+              <option value="Large Cap">Large Cap</option>
+              <option value="Mid Cap" selected>Mid Cap</option>
+              <option value="Small Cap">Small Cap</option>
+              <option value="Dividend Kings">Dividend Kings</option>
+              <option value="ETFs & Cripto">ETFs &amp; Cripto</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="batchHealthSelect" class="block text-xs font-medium text-slate-300 mb-1">Salud por defecto</label>
+            <select id="batchHealthSelect" class="w-full bg-surface-850 border border-surface-700 rounded-xl px-3 py-2 text-sm text-white focus:border-indigo-500 focus:outline-none cursor-pointer">
+              <option value="5">5/5 (100%)</option>
+              <option value="4" selected>4/5 (85%)</option>
+              <option value="3">3/5 (60%)</option>
+              <option value="2">2/5 (30%)</option>
+              <option value="1">1/5 (0%)</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="batchRsiInput" class="block text-xs font-medium text-slate-300 mb-1">RSI estimado</label>
+            <input
+              id="batchRsiInput"
+              type="number"
+              step="0.5"
+              min="1"
+              max="99"
+              value="36.0"
+              class="w-full bg-surface-850 border border-surface-700 rounded-xl px-3 py-2 text-sm text-white focus:border-indigo-500 focus:outline-none"
+            />
+          </div>
+        </div>
+
+        <p class="text-[11px] text-slate-400 bg-surface-850/70 border border-surface-800 rounded-xl p-3">
+          Los activos importados se crearán con un precio base referencial de <strong>$100.00</strong> y soportes S1–S5 proporcionales para que puedas editarlos en la calculadora o actualizarlos con tu API Key de Finnhub.
+        </p>
+
+        <div class="flex justify-end gap-2.5 pt-2 border-t border-surface-800">
+          <button type="button" id="btnCancelBatchModal" class="px-4 py-2 rounded-xl text-sm font-medium bg-surface-800 hover:bg-surface-700 text-slate-300 transition cursor-pointer">
+            Cancelar
+          </button>
+          <button type="submit" class="px-5 py-2 rounded-xl text-sm font-semibold bg-indigo-500 hover:bg-indigo-400 text-white transition cursor-pointer">
+            Importar Lote
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL AGREGAR / EDITAR ACTIVO INDIVIDUAL -->
+  <div id="assetModal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-surface-900 border border-surface-700 rounded-2xl w-full max-w-xl p-6 shadow-2xl space-y-4 my-auto">
+      <div class="flex items-center justify-between border-b border-surface-800 pb-3">
+        <h3 id="assetModalTitle" class="text-lg font-bold text-white">Agregar Nuevo Activo</h3>
+        <button id="btnCloseAssetModal" type="button" class="text-slate-400 hover:text-white text-xl leading-none cursor-pointer">&times;</button>
+      </div>
+
+      <form id="assetForm" class="space-y-4">
+        <input type="hidden" id="editAssetId" />
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label for="inputTicker" class="block text-xs font-medium text-slate-300 mb-1">Ticker *</label>
+            <input id="inputTicker" type="text" required placeholder="PYPL" class="w-full bg-surface-850 border border-surface-700 rounded-xl px-3 py-2 text-sm text-white uppercase focus:border-emerald-500 focus:outline-none" />
+          </div>
+          <div class="sm:col-span-2">
+            <label for="inputName" class="block text-xs font-medium text-slate-300 mb-1">Nombre *</label>
+            <input id="inputName" type="text" required placeholder="PayPal Holdings" class="w-full bg-surface-850 border border-surface-700 rounded-xl px-3 py-2 text-sm text-white focus:border-emerald-500 focus:outline-none" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label for="inputSegment" class="block text-xs font-medium text-slate-300 mb-1">Segmento *</label>
+            <select id="inputSegment" class="w-full bg-surface-850 border border-surface-700 rounded-xl px-3 py-2 text-sm text-white focus:border-emerald-500 focus:outline-none cursor-pointer">
+              <option value="Large Cap">Large Cap</option>
+              <option value="Mid Cap">Mid Cap</option>
+              <option value="Small Cap">Small Cap</option>
+              <option value="Dividend Kings">Dividend Kings</option>
+              <option value="ETFs & Cripto">ETFs &amp; Cripto</option>
+            </select>
+          </div>
+          <div>
+            <label for="inputPrice" class="block text-xs font-medium text-slate-300 mb-1">Precio Actual ($) *</label>
+            <input id="inputPrice" type="number" step="0.0001" min="0.0001" required class="w-full bg-surface-850 border border-surface-700 rounded-xl px-3 py-2 text-sm text-white focus:border-emerald-500 focus:outline-none" />
+          </div>
+          <div>
+            <label for="inputRsi" class="block text-xs font-medium text-slate-300 mb-1">RSI (0–100) *</label>
+            <input id="inputRsi" type="number" step="0.1" min="1" max="99" required class="w-full bg-surface-850 border border-surface-700 rounded-xl px-3 py-2 text-sm text-white focus:border-emerald-500 focus:outline-none" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-medium text-slate-300 mb-1.5">Salud Financiera (1 a 5)</label>
+          <div id="healthSelectorGroup" class="grid grid-cols-5 gap-2"></div>
+        </div>
+
+        <div class="space-y-2">
+          <div class="flex items-center justify-between">
+            <label class="block text-xs font-medium text-slate-300">Soportes Pivote Anuales (USD)</label>
+            <span class="text-[11px] text-slate-400">S1 &gt; S2 &gt; S3 &gt; S4 &gt; S5</span>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
+            <div><label class="block text-[11px] text-slate-400 mb-1">S1</label><input id="inputS1" type="number" step="0.0001" min="0.0001" required class="w-full bg-surface-850 border border-surface-700 rounded-xl px-2.5 py-2 text-xs text-white focus:border-emerald-500 focus:outline-none" /></div>
+            <div><label class="block text-[11px] text-slate-400 mb-1">S2</label><input id="inputS2" type="number" step="0.0001" min="0.0001" required class="w-full bg-surface-850 border border-surface-700 rounded-xl px-2.5 py-2 text-xs text-white focus:border-emerald-500 focus:outline-none" /></div>
+            <div><label class="block text-[11px] text-slate-400 mb-1">S3</label><input id="inputS3" type="number" step="0.0001" min="0.0001" required class="w-full bg-surface-850 border border-surface-700 rounded-xl px-2.5 py-2 text-xs text-white focus:border-emerald-500 focus:outline-none" /></div>
+            <div><label class="block text-[11px] text-slate-400 mb-1">S4</label><input id="inputS4" type="number" step="0.0001" min="0.0001" required class="w-full bg-surface-850 border border-surface-700 rounded-xl px-2.5 py-2 text-xs text-white focus:border-emerald-500 focus:outline-none" /></div>
+            <div><label class="block text-[11px] text-slate-400 mb-1">S5</label><input id="inputS5" type="number" step="0.0001" min="0.0001" required class="w-full bg-surface-850 border border-surface-700 rounded-xl px-2.5 py-2 text-xs text-white focus:border-emerald-500 focus:outline-none" /></div>
+          </div>
+        </div>
+
+        <div class="flex justify-end gap-2.5 pt-3 border-t border-surface-800">
+          <button type="button" id="btnCancelAssetModal" class="px-4 py-2 rounded-xl text-sm font-medium bg-surface-800 hover:bg-surface-700 text-slate-300 transition cursor-pointer">Cancelar</button>
+          <button type="submit" class="px-5 py-2 rounded-xl text-sm font-semibold bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition cursor-pointer">Guardar Activo</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL CONFIGURACIÓN API -->
+  <div id="settingsModal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-surface-900 border border-surface-700 rounded-2xl w-full max-w-xl p-6 shadow-2xl space-y-4 my-auto">
+      <div class="flex items-center justify-between border-b border-surface-800 pb-3">
+        <div>
+          <h3 class="text-lg font-bold text-white">Configuración API y Precios</h3>
+          <p class="text-xs text-slate-400">Actualiza criptos gratis vía CoinGecko o acciones/ETFs con Finnhub.</p>
+        </div>
+        <button id="btnCloseSettingsModal" type="button" class="text-slate-400 hover:text-white text-xl leading-none cursor-pointer">&times;</button>
+      </div>
+
+      <!-- CoinGecko (Sin llave) -->
+      <div class="bg-surface-850 border border-surface-800 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div>
+          <p class="text-sm font-semibold text-white">Actualizar Criptomonedas (CoinGecko)</p>
+          <p class="text-xs text-slate-400">API pública sin llave para BTC, ETH, SOL, XRP, ADA, etc.</p>
+        </div>
+        <button
+          id="btnSyncCryptoOnly"
+          type="button"
+          class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition whitespace-nowrap cursor-pointer"
+        >
+          Actualizar Cripto
+        </button>
+      </div>
+
+      <!-- Finnhub (Opcional) -->
+      <div class="bg-surface-850 border border-surface-800 rounded-xl p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <span class="text-sm font-semibold text-white">Finnhub API Key (Acciones / ETFs)</span>
+          <span class="text-[11px] px-2 py-0.5 rounded bg-sky-500/15 text-sky-300">Opcional</span>
+        </div>
+        <p class="text-xs text-slate-400 leading-relaxed">
+          Para no agotar el límite gratuito de Finnhub (~60 req/min), este botón actualiza los activos de la <strong class="text-slate-200">pestaña activa actual</strong> (o hasta 20 por tanda).
+        </p>
+        <div class="flex flex-col sm:flex-row gap-2">
+          <input
+            id="apiKeyInput"
+            type="text"
+            placeholder="Pega tu Finnhub API Key..."
+            class="flex-1 bg-surface-900 border border-surface-700 rounded-xl px-3 py-2 text-sm text-white focus:border-sky-500 focus:outline-none"
+          />
+          <button
+            id="btnSyncStocksApi"
+            type="button"
+            class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-sky-500 hover:bg-sky-400 text-slate-950 transition whitespace-nowrap cursor-pointer"
+          >
+            Actualizar Pestaña
+          </button>
+        </div>
+        <div id="apiSyncStatus" class="text-xs text-slate-400"></div>
+      </div>
+
+      <!-- Restaurar -->
+      <div class="bg-surface-850 border border-surface-800 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div>
+          <p class="text-sm font-semibold text-white">Restaurar universo base</p>
+          <p class="text-xs text-slate-400">Recarga todos los activos precargados y el capital de $1,000.</p>
+        </div>
+        <button
+          id="btnResetDefaults"
+          type="button"
+          class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/30 transition whitespace-nowrap cursor-pointer"
+        >
+          Restablecer Todo
+        </button>
+      </div>
+
+      <div class="flex justify-end pt-2 border-t border-surface-800">
+        <button id="btnDoneSettingsModal" type="button" class="px-5 py-2 rounded-xl text-sm font-semibold bg-surface-700 hover:bg-surface-600 text-white transition cursor-pointer">
+          Cerrar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- LÓGICA DE LA APLICACIÓN -->
+  <script>
+    (function () {
+      'use strict';
+
+      // =========================================================================
+      // 1. CONFIGURACIÓN DE ESTRATEGIA, TABS Y MULTIPLICADORES DE SALUD
+      // =========================================================================
+      const STORAGE_KEY = 'radar_terminal_pivotes_v2';
+      const NEAR_THRESHOLD_PCT = 3.0; // 🟡 CERCA <3%
+
+      const SEGMENT_CONFIG = [
+        { id: 'Large Cap', label: 'Large Cap', weight: 0.35, desc: 'Núcleo sólido', badgeClass: 'bg-indigo-500/15 text-indigo-300 border-indigo-500/30', barClass: 'bg-indigo-400' },
+        { id: 'Mid Cap', label: 'Mid Cap', weight: 0.20, desc: 'Crecimiento', badgeClass: 'bg-cyan-500/15 text-cyan-300 border-cyan-500/30', barClass: 'bg-cyan-400' },
+        { id: 'Small Cap', label: 'Small Cap', weight: 0.10, desc: 'Selectivas', badgeClass: 'bg-amber-500/15 text-amber-300 border-amber-500/30', barClass: 'bg-amber-400' },
+        { id: 'Dividend Kings', label: 'Dividend Kings', weight: 0.15, desc: '50+ años div.', badgeClass: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30', barClass: 'bg-emerald-400' },
+        { id: 'ETFs & Cripto', label: 'ETFs & Cripto', weight: 0.20, desc: 'Canastas + Cripto', badgeClass: 'bg-fuchsia-500/15 text-fuchsia-300 border-fuchsia-500/30', barClass: 'bg-fuchsia-400' },
+      ];
+
+      const SUPPORT_WEIGHTS = [
+        { key: 's1', label: 'S1', weight: 0.18, tier: 'Habitual' },
+        { key: 's2', label: 'S2', weight: 0.22, tier: 'Habitual' },
+        { key: 's3', label: 'S3', weight: 0.25, tier: 'Corrección' },
+        { key: 's4', label: 'S4', weight: 0.20, tier: 'Colchón Crisis' },
+        { key: 's5', label: 'S5', weight: 0.15, tier: 'Colchón Crisis' },
+      ];
+
+      // Factor exacto solicitado: 5/5=100%, 4/5=85%, 3/5=60%, 2/5=30%, 1/5=0%
+      const HEALTH_MULTIPLIERS = {
+        5: 1.00,
+        4: 0.85,
+        3: 0.60,
+        2: 0.30,
+        1: 0.00,
+      };
+
+      const UNIVERSE_TABS = [
+        { id: 'ALL', label: 'Todas / Radar', desc: 'Oportunidades prioritarias de todo tu universo (en soporte, cerca <3% o RSI < 40).' },
+        { id: 'DK', label: 'Dividend Kings', desc: '20 empresas representativas con 50+ años consecutivos aumentando dividendos.' },
+        { id: 'ETF', label: 'ETFs Sectoriales', desc: 'Los 11 ETFs sectoriales SPDR de EE. UU. más VOO, SPY, QQQ, DIA y SCHD.' },
+        { id: 'DOW', label: 'Dow 30', desc: 'Empresas del Dow Jones Industrial Average (incluye etiquetas DK si también son Dividend King).' },
+        { id: 'EU', label: 'Euro Stoxx 50', desc: 'Principales compañías europeas disponibles vía ADR / ticker.' },
+        { id: 'CRYPTO', label: 'Cripto', desc: 'Criptomonedas principales y líquidas en Coinbase / Quantfury.' },
+        { id: 'CUSTOM', label: 'Importados / Personal', desc: 'Activos agregados manualmente o mediante el Importador Rápido de Lotes desde Finviz.' },
+      ];
+
+      const COINGECKO_MAP = {
+        BTC: 'bitcoin',
+        ETH: 'ethereum',
+        SOL: 'solana',
+        XRP: 'ripple',
+        ADA: 'cardano',
+        AVAX: 'avalanche-2',
+        LINK: 'chainlink',
+        DOT: 'polkadot',
+        LTC: 'litecoin',
+        BCH: 'bitcoin-cash',
+        UNI: 'uniswap',
+        AAVE: 'aave',
+        NEAR: 'near',
+        SUI: 'sui',
+      };
+
+      /** Helper para generar pivotes anuales coherentes según un precio de referencia y volatilidad */
+      function buildPivots(price, stepPct = 0.08) {
+        const round = (n) => (n >= 1000 ? Math.round(n) : n >= 10 ? Number(n.toFixed(2)) : Number(n.toFixed(4)));
+        return {
+          s1: round(price * (1 - stepPct * 0.45)),
+          s2: round(price * (1 - stepPct * 1.15)),
+          s3: round(price * (1 - stepPct * 1.95)),
+          s4: round(price * (1 - stepPct * 2.85)),
+          s5: round(price * (1 - stepPct * 3.85)),
+        };
+      }
+
+      // =========================================================================
+      // 2. UNIVERSO PRECARGADO SIN DUPLICADOS (USANDO ETIQUETAS 'universes')
+      // =========================================================================
+      function createInitialAssets() {
+        const list = [
+          // --- DIVIDEND KINGS (20 representativos) ---
+          { ticker: 'KO', name: 'Coca-Cola Co.', segment: 'Dividend Kings', universes: ['DK', 'DOW'], price: 62.10, rsi: 37.8, health: 4, pivots: { s1: 62.80, s2: 59.50, s3: 56.00, s4: 52.00, s5: 48.00 } },
+          { ticker: 'PG', name: 'Procter & Gamble', segment: 'Dividend Kings', universes: ['DK', 'DOW'], price: 168.40, rsi: 51.2, health: 5, pivots: buildPivots(168.40, 0.065) },
+          { ticker: 'JNJ', name: 'Johnson & Johnson', segment: 'Dividend Kings', universes: ['DK', 'DOW'], price: 147.80, rsi: 36.4, health: 4, pivots: { s1: 149.00, s2: 142.00, s3: 135.00, s4: 127.00, s5: 118.00 } },
+          { ticker: 'LOW', name: "Lowe's Companies", segment: 'Dividend Kings', universes: ['DK'], price: 249.50, rsi: 44.1, health: 4, pivots: buildPivots(249.50, 0.08) },
+          { ticker: 'MCD', name: "McDonald's Corp.", segment: 'Dividend Kings', universes: ['DK', 'DOW'], price: 291.20, rsi: 46.8, health: 4, pivots: buildPivots(291.20, 0.07) },
+          { ticker: 'WMT', name: 'Walmart Inc.', segment: 'Dividend Kings', universes: ['DK', 'DOW'], price: 92.40, rsi: 58.6, health: 5, pivots: buildPivots(92.40, 0.07) },
+          { ticker: 'CL', name: 'Colgate-Palmolive', segment: 'Dividend Kings', universes: ['DK'], price: 90.80, rsi: 39.2, health: 4, pivots: { s1: 92.00, s2: 87.50, s3: 82.00, s4: 76.50, s5: 71.00 } },
+          { ticker: 'PEP', name: 'PepsiCo Inc.', segment: 'Dividend Kings', universes: ['DK'], price: 152.30, rsi: 34.5, health: 4, pivots: { s1: 154.00, s2: 146.00, s3: 138.00, s4: 129.00, s5: 120.00 } },
+          { ticker: 'ABBV', name: 'AbbVie Inc.', segment: 'Dividend Kings', universes: ['DK'], price: 176.90, rsi: 42.3, health: 4, pivots: buildPivots(176.90, 0.075) },
+          { ticker: 'EMR', name: 'Emerson Electric', segment: 'Dividend Kings', universes: ['DK'], price: 124.60, rsi: 49.0, health: 4, pivots: buildPivots(124.60, 0.08) },
+          { ticker: 'DOV', name: 'Dover Corporation', segment: 'Dividend Kings', universes: ['DK'], price: 192.40, rsi: 47.4, health: 4, pivots: buildPivots(192.40, 0.08) },
+          { ticker: 'ITW', name: 'Illinois Tool Works', segment: 'Dividend Kings', universes: ['DK'], price: 256.80, rsi: 45.2, health: 4, pivots: buildPivots(256.80, 0.075) },
+          { ticker: 'SYY', name: 'Sysco Corporation', segment: 'Dividend Kings', universes: ['DK'], price: 75.40, rsi: 41.0, health: 3, pivots: { s1: 74.20, s2: 70.00, s3: 65.50, s4: 60.50, s5: 55.00 } },
+          { ticker: 'GPC', name: 'Genuine Parts Co.', segment: 'Dividend Kings', universes: ['DK'], price: 118.20, rsi: 33.8, health: 3, pivots: { s1: 120.00, s2: 112.00, s3: 104.00, s4: 96.00, s5: 88.00 } },
+          { ticker: 'TGT', name: 'Target Corporation', segment: 'Dividend Kings', universes: ['DK'], price: 132.50, rsi: 32.9, health: 3, pivots: { s1: 135.00, s2: 124.00, s3: 114.00, s4: 103.00, s5: 92.00 } },
+          { ticker: 'MMM', name: '3M Company', segment: 'Dividend Kings', universes: ['DK', 'DOW'], price: 131.80, rsi: 53.0, health: 3, pivots: buildPivots(131.80, 0.09) },
+          { ticker: 'CINF', name: 'Cincinnati Financial', segment: 'Dividend Kings', universes: ['DK'], price: 141.20, rsi: 50.4, health: 4, pivots: buildPivots(141.20, 0.075) },
+          { ticker: 'NDSN', name: 'Nordson Corp.', segment: 'Dividend Kings', universes: ['DK'], price: 214.60, rsi: 38.7, health: 4, pivots: { s1: 218.00, s2: 204.00, s3: 190.00, s4: 175.00, s5: 160.00 } },
+          { ticker: 'PPG', name: 'PPG Industries', segment: 'Dividend Kings', universes: ['DK'], price: 119.40, rsi: 36.1, health: 3, pivots: { s1: 121.00, s2: 113.00, s3: 105.00, s4: 97.00, s5: 89.00 } },
+          { ticker: 'GWW', name: 'W.W. Grainger', segment: 'Dividend Kings', universes: ['DK'], price: 1068.00, rsi: 48.9, health: 5, pivots: buildPivots(1068.00, 0.08) },
+
+          // --- ETFs SECTORIALES SPDR (11) + PRINCIPALES (5) ---
+          { ticker: 'XLK', name: 'Technology Select SPDR', segment: 'ETFs & Cripto', universes: ['ETF'], price: 234.50, rsi: 46.2, health: 5, pivots: buildPivots(234.50, 0.075) },
+          { ticker: 'XLV', name: 'Health Care Select SPDR', segment: 'ETFs & Cripto', universes: ['ETF'], price: 141.20, rsi: 37.5, health: 5, pivots: { s1: 143.00, s2: 136.00, s3: 129.00, s4: 121.00, s5: 113.00 } },
+          { ticker: 'XLF', name: 'Financial Select SPDR', segment: 'ETFs & Cripto', universes: ['ETF'], price: 49.80, rsi: 55.4, health: 5, pivots: buildPivots(49.80, 0.07) },
+          { ticker: 'XLE', name: 'Energy Select SPDR', segment: 'ETFs & Cripto', universes: ['ETF'], price: 86.40, rsi: 35.8, health: 4, pivots: { s1: 87.50, s2: 81.00, s3: 75.00, s4: 68.50, s5: 62.00 } },
+          { ticker: 'XLY', name: 'Consumer Discret. SPDR', segment: 'ETFs & Cripto', universes: ['ETF'], price: 221.30, rsi: 52.1, health: 4, pivots: buildPivots(221.30, 0.075) },
+          { ticker: 'XLP', name: 'Consumer Staples SPDR', segment: 'ETFs & Cripto', universes: ['ETF'], price: 79.60, rsi: 39.4, health: 5, pivots: { s1: 80.50, s2: 76.50, s3: 72.50, s4: 68.00, s5: 63.50 } },
+          { ticker: 'XLI', name: 'Industrial Select SPDR', segment: 'ETFs & Cripto', universes: ['ETF'], price: 134.90, rsi: 44.0, health: 5, pivots: buildPivots(134.90, 0.07) },
+          { ticker: 'XLU', name: 'Utilities Select SPDR', segment: 'ETFs & Cripto', universes: ['ETF'], price: 76.20, rsi: 41.8, health: 4, pivots: { s1: 75.00, s2: 70.50, s3: 66.00, s4: 61.50, s5: 57.00 } },
+          { ticker: 'XLB', name: 'Materials Select SPDR', segment: 'ETFs & Cripto', universes: ['ETF'], price: 87.10, rsi: 34.2, health: 4, pivots: { s1: 88.50, s2: 83.00, s3: 77.50, s4: 72.00, s5: 66.00 } },
+          { ticker: 'XLRE', name: 'Real Estate Select SPDR', segment: 'ETFs & Cripto', universes: ['ETF'], price: 41.30, rsi: 38.1, health: 4, pivots: { s1: 42.00, s2: 39.20, s3: 36.50, s4: 33.80, s5: 31.00 } },
+          { ticker: 'XLC', name: 'Communication Serv. SPDR', segment: 'ETFs & Cripto', universes: ['ETF'], price: 98.40, rsi: 51.0, health: 5, pivots: buildPivots(98.40, 0.075) },
+          { ticker: 'VOO', name: 'Vanguard S&P 500 ETF', segment: 'ETFs & Cripto', universes: ['ETF'], price: 548.20, rsi: 47.6, health: 5, pivots: buildPivots(548.20, 0.065) },
+          { ticker: 'SPY', name: 'SPDR S&P 500 ETF Trust', segment: 'ETFs & Cripto', universes: ['ETF'], price: 594.80, rsi: 47.2, health: 5, pivots: buildPivots(594.80, 0.065) },
+          { ticker: 'QQQ', name: 'Invesco QQQ Trust', segment: 'ETFs & Cripto', universes: ['ETF'], price: 518.60, rsi: 45.8, health: 5, pivots: buildPivots(518.60, 0.075) },
+          { ticker: 'DIA', name: 'SPDR Dow Jones ETF', segment: 'ETFs & Cripto', universes: ['ETF'], price: 429.40, rsi: 42.5, health: 5, pivots: buildPivots(429.40, 0.06) },
+          { ticker: 'SCHD', name: 'Schwab US Dividend ETF', segment: 'ETFs & Cripto', universes: ['ETF'], price: 28.40, rsi: 39.6, health: 5, pivots: { s1: 28.80, s2: 27.20, s3: 25.60, s4: 24.00, s5: 22.30 } },
+
+          // --- DOW 30 (los que no están ya en Dividend Kings) ---
+          { ticker: 'AAPL', name: 'Apple Inc.', segment: 'Large Cap', universes: ['DOW'], price: 248.50, rsi: 54.0, health: 5, pivots: buildPivots(248.50, 0.075) },
+          { ticker: 'AMGN', name: 'Amgen Inc.', segment: 'Large Cap', universes: ['DOW'], price: 266.80, rsi: 35.1, health: 4, pivots: { s1: 270.00, s2: 252.00, s3: 235.00, s4: 218.00, s5: 200.00 } },
+          { ticker: 'AMZN', name: 'Amazon.com Inc.', segment: 'Large Cap', universes: ['DOW'], price: 224.20, rsi: 52.8, health: 5, pivots: buildPivots(224.20, 0.085) },
+          { ticker: 'AXP', name: 'American Express', segment: 'Large Cap', universes: ['DOW'], price: 298.40, rsi: 56.1, health: 4, pivots: buildPivots(298.40, 0.08) },
+          { ticker: 'BA', name: 'Boeing Co.', segment: 'Large Cap', universes: ['DOW'], price: 171.20, rsi: 48.0, health: 2, pivots: buildPivots(171.20, 0.11) },
+          { ticker: 'CAT', name: 'Caterpillar Inc.', segment: 'Large Cap', universes: ['DOW'], price: 374.50, rsi: 43.2, health: 4, pivots: buildPivots(374.50, 0.08) },
+          { ticker: 'CRM', name: 'Salesforce Inc.', segment: 'Large Cap', universes: ['DOW'], price: 342.10, rsi: 50.6, health: 4, pivots: buildPivots(342.10, 0.085) },
+          { ticker: 'CSCO', name: 'Cisco Systems', segment: 'Large Cap', universes: ['DOW'], price: 58.90, rsi: 49.5, health: 4, pivots: buildPivots(58.90, 0.07) },
+          { ticker: 'CVX', name: 'Chevron Corp.', segment: 'Large Cap', universes: ['DOW'], price: 145.60, rsi: 37.2, health: 4, pivots: { s1: 148.00, s2: 139.00, s3: 130.00, s4: 121.00, s5: 112.00 } },
+          { ticker: 'DIS', name: 'Walt Disney Co.', segment: 'Large Cap', universes: ['DOW'], price: 111.40, rsi: 45.7, health: 3, pivots: buildPivots(111.40, 0.09) },
+          { ticker: 'GS', name: 'Goldman Sachs', segment: 'Large Cap', universes: ['DOW'], price: 572.30, rsi: 54.2, health: 4, pivots: buildPivots(572.30, 0.08) },
+          { ticker: 'HD', name: 'Home Depot Inc.', segment: 'Large Cap', universes: ['DOW'], price: 396.80, rsi: 44.6, health: 4, pivots: buildPivots(396.80, 0.07) },
+          { ticker: 'HON', name: 'Honeywell Intl.', segment: 'Large Cap', universes: ['DOW'], price: 224.90, rsi: 46.1, health: 4, pivots: buildPivots(224.90, 0.075) },
+          { ticker: 'IBM', name: 'IBM Corporation', segment: 'Large Cap', universes: ['DOW'], price: 226.40, rsi: 51.8, health: 4, pivots: buildPivots(226.40, 0.075) },
+          { ticker: 'JPM', name: 'JPMorgan Chase', segment: 'Large Cap', universes: ['DOW'], price: 239.20, rsi: 53.5, health: 5, pivots: buildPivots(239.20, 0.07) },
+          { ticker: 'MRK', name: 'Merck & Co.', segment: 'Large Cap', universes: ['DOW'], price: 99.40, rsi: 33.4, health: 4, pivots: { s1: 101.00, s2: 94.00, s3: 87.50, s4: 80.50, s5: 73.50 } },
+          { ticker: 'MSFT', name: 'Microsoft Corp.', segment: 'Large Cap', universes: ['DOW'], price: 438.60, rsi: 46.9, health: 5, pivots: buildPivots(438.60, 0.07) },
+          { ticker: 'NKE', name: 'Nike Inc.', segment: 'Large Cap', universes: ['DOW'], price: 76.20, rsi: 34.9, health: 3, pivots: { s1: 77.50, s2: 71.00, s3: 65.00, s4: 59.00, s5: 53.00 } },
+          { ticker: 'NVDA', name: 'NVIDIA Corp.', segment: 'Large Cap', universes: ['DOW'], price: 132.40, rsi: 38.6, health: 5, pivots: { s1: 134.00, s2: 121.00, s3: 108.00, s4: 95.00, s5: 82.00 } },
+          { ticker: 'SHW', name: 'Sherwin-Williams', segment: 'Large Cap', universes: ['DOW'], price: 348.20, rsi: 41.3, health: 4, pivots: buildPivots(348.20, 0.075) },
+          { ticker: 'TRV', name: 'Travelers Companies', segment: 'Large Cap', universes: ['DOW'], price: 246.80, rsi: 47.0, health: 4, pivots: buildPivots(246.80, 0.07) },
+          { ticker: 'UNH', name: 'UnitedHealth Group', segment: 'Large Cap', universes: ['DOW'], price: 504.20, rsi: 31.8, health: 5, pivots: { s1: 512.00, s2: 480.00, s3: 448.00, s4: 415.00, s5: 380.00 } },
+          { ticker: 'V', name: 'Visa Inc.', segment: 'Large Cap', universes: ['DOW'], price: 312.60, rsi: 55.1, health: 5, pivots: buildPivots(312.60, 0.065) },
+          { ticker: 'VZ', name: 'Verizon Comm.', segment: 'Large Cap', universes: ['DOW'], price: 40.20, rsi: 39.8, health: 3, pivots: { s1: 40.80, s2: 38.00, s3: 35.20, s4: 32.50, s5: 29.80 } },
+
+          // --- EURO STOXX 50 (ADR / Ticker) ---
+          { ticker: 'ASML', name: 'ASML Holding NV', segment: 'Large Cap', universes: ['EU'], price: 702.40, rsi: 38.2, health: 5, pivots: { s1: 710.00, s2: 655.00, s3: 600.00, s4: 545.00, s5: 490.00 } },
+          { ticker: 'LVMUY', name: 'LVMH Moët Hennessy', segment: 'Large Cap', universes: ['EU'], price: 131.60, rsi: 37.4, health: 4, pivots: { s1: 134.00, s2: 123.00, s3: 112.00, s4: 101.00, s5: 90.00 } },
+          { ticker: 'SAP', name: 'SAP SE', segment: 'Large Cap', universes: ['EU'], price: 249.80, rsi: 56.8, health: 5, pivots: buildPivots(249.80, 0.075) },
+          { ticker: 'SIEGY', name: 'Siemens AG', segment: 'Large Cap', universes: ['EU'], price: 98.40, rsi: 48.2, health: 4, pivots: buildPivots(98.40, 0.075) },
+          { ticker: 'ALIZY', name: 'Allianz SE', segment: 'Large Cap', universes: ['EU'], price: 31.20, rsi: 51.0, health: 4, pivots: buildPivots(31.20, 0.07) },
+          { ticker: 'TTE', name: 'TotalEnergies SE', segment: 'Large Cap', universes: ['EU'], price: 56.80, rsi: 35.6, health: 4, pivots: { s1: 58.00, s2: 53.50, s3: 49.00, s4: 44.50, s5: 40.00 } },
+          { ticker: 'SAN', name: 'Banco Santander', segment: 'Large Cap', universes: ['EU'], price: 4.82, rsi: 49.4, health: 3, pivots: buildPivots(4.82, 0.09) },
+          { ticker: 'SNY', name: 'Sanofi SA', segment: 'Large Cap', universes: ['EU'], price: 49.60, rsi: 38.9, health: 4, pivots: { s1: 50.40, s2: 47.00, s3: 43.60, s4: 40.20, s5: 36.80 } },
+          { ticker: 'EADSY', name: 'Airbus SE', segment: 'Large Cap', universes: ['EU'], price: 39.80, rsi: 52.3, health: 4, pivots: buildPivots(39.80, 0.08) },
+          { ticker: 'LRLCY', name: "L'Oréal SA", segment: 'Large Cap', universes: ['EU'], price: 72.10, rsi: 34.1, health: 4, pivots: { s1: 73.50, s2: 67.50, s3: 61.50, s4: 55.50, s5: 49.50 } },
+          { ticker: 'IBDRY', name: 'Iberdrola SA', segment: 'Large Cap', universes: ['EU'], price: 56.40, rsi: 46.5, health: 4, pivots: buildPivots(56.40, 0.07) },
+          { ticker: 'NVS', name: 'Novartis AG', segment: 'Large Cap', universes: ['EU'], price: 99.80, rsi: 39.1, health: 4, pivots: { s1: 101.20, s2: 94.50, s3: 88.00, s4: 81.50, s5: 75.00 } },
+          { ticker: 'NVO', name: 'Novo Nordisk A/S', segment: 'Large Cap', universes: ['EU'], price: 88.40, rsi: 29.8, health: 5, pivots: { s1: 90.00, s2: 81.00, s3: 72.50, s4: 64.00, s5: 55.50 } },
+
+          // --- CRIPTOMONEDAS (Coinbase / Quantfury) ---
+          { ticker: 'BTC', name: 'Bitcoin', segment: 'ETFs & Cripto', universes: ['CRYPTO'], price: 94200, rsi: 48.5, health: 5, pivots: { s1: 91500, s2: 82000, s3: 73000, s4: 64000, s5: 55000 } },
+          { ticker: 'ETH', name: 'Ethereum', segment: 'ETFs & Cripto', universes: ['CRYPTO'], price: 3280, rsi: 38.4, health: 4, pivots: { s1: 3350, s2: 2950, s3: 2580, s4: 2220, s5: 1860 } },
+          { ticker: 'SOL', name: 'Solana', segment: 'ETFs & Cripto', universes: ['CRYPTO'], price: 189.50, rsi: 39.2, health: 4, pivots: { s1: 192.00, s2: 165.00, s3: 140.00, s4: 116.00, s5: 92.00 } },
+          { ticker: 'XRP', name: 'Ripple (XRP)', segment: 'ETFs & Cripto', universes: ['CRYPTO'], price: 2.18, rsi: 51.2, health: 3, pivots: buildPivots(2.18, 0.14) },
+          { ticker: 'ADA', name: 'Cardano', segment: 'ETFs & Cripto', universes: ['CRYPTO'], price: 0.89, rsi: 37.6, health: 3, pivots: { s1: 0.91, s2: 0.78, s3: 0.66, s4: 0.54, s5: 0.42 } },
+          { ticker: 'AVAX', name: 'Avalanche', segment: 'ETFs & Cripto', universes: ['CRYPTO'], price: 36.40, rsi: 35.8, health: 3, pivots: { s1: 37.20, s2: 31.80, s3: 26.80, s4: 22.00, s5: 17.50 } },
+          { ticker: 'LINK', name: 'Chainlink', segment: 'ETFs & Cripto', universes: ['CRYPTO'], price: 22.60, rsi: 44.0, health: 4, pivots: buildPivots(22.60, 0.13) },
+          { ticker: 'DOT', name: 'Polkadot', segment: 'ETFs & Cripto', universes: ['CRYPTO'], price: 6.95, rsi: 36.5, health: 3, pivots: { s1: 7.10, s2: 6.10, s3: 5.20, s4: 4.30, s5: 3.40 } },
+          { ticker: 'LTC', name: 'Litecoin', segment: 'ETFs & Cripto', universes: ['CRYPTO'], price: 102.40, rsi: 42.1, health: 3, pivots: buildPivots(102.40, 0.12) },
+          { ticker: 'BCH', name: 'Bitcoin Cash', segment: 'ETFs & Cripto', universes: ['CRYPTO'], price: 452.00, rsi: 41.0, health: 3, pivots: buildPivots(452.00, 0.12) },
+          { ticker: 'UNI', name: 'Uniswap', segment: 'ETFs & Cripto', universes: ['CRYPTO'], price: 12.80, rsi: 38.9, health: 3, pivots: { s1: 13.10, s2: 11.20, s3: 9.40, s4: 7.80, s5: 6.20 } },
+          { ticker: 'AAVE', name: 'Aave', segment: 'ETFs & Cripto', universes: ['CRYPTO'], price: 318.00, rsi: 49.4, health: 4, pivots: buildPivots(318.00, 0.13) },
+          { ticker: 'NEAR', name: 'NEAR Protocol', segment: 'ETFs & Cripto', universes: ['CRYPTO'], price: 5.15, rsi: 34.7, health: 3, pivots: { s1: 5.30, s2: 4.50, s3: 3.75, s4: 3.05, s5: 2.35 } },
+          { ticker: 'SUI', name: 'Sui', segment: 'ETFs & Cripto', universes: ['CRYPTO'], price: 4.12, rsi: 53.0, health: 3, pivots: buildPivots(4.12, 0.14) },
+        ];
+
+        return list.map((item) => ({
+          ...item,
+          id: item.ticker.toLowerCase(),
+        }));
+      }
+
+      // =========================================================================
+      // 3. ESTADO Y PERSISTENCIA
+      // =========================================================================
+      let state = loadState();
+      let modalHealthValue = 4;
+
+      function createDefaultState() {
+        return {
+          capital: 1000,
+          activeTab: 'ALL',
+          onlyOpportunities: false,
+          searchQuery: '',
+          segmentFilter: 'ALL',
+          sortBy: 'proximity',
+          selectedAssetId: 'nvo',
+          apiKey: '',
+          assets: createInitialAssets(),
+        };
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return createDefaultState();
+          const parsed = JSON.parse(raw);
+          const fallback = createDefaultState();
+          return {
+            ...fallback,
+            ...parsed,
+            capital: Number(parsed.capital) > 0 ? Number(parsed.capital) : 1000,
+            assets: Array.isArray(parsed.assets) && parsed.assets.length > 0 ? parsed.assets : fallback.assets,
+          };
+        } catch (err) {
+          console.error('Error leyendo localStorage:', err);
+          return createDefaultState();
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (err) {
+          console.error('Error guardando en localStorage:', err);
+        }
+      }
+
+      // =========================================================================
+      // 4. UTILIDADES Y CÁLCULOS
+      // =========================================================================
+      function formatUSD(value) {
+        const num = Number(value) || 0;
+        const decimals = Math.abs(num) > 0 && Math.abs(num) < 1 ? 4 : 2;
+        return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: decimals, maximumFractionDigits: decimals }).format(num);
+      }
+
+      function formatPrice(value) {
+        const num = Number(value) || 0;
+        if (num >= 1000) return '$' + num.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        if (num >= 1) return '$' + num.toFixed(2);
+        return '$' + num.toFixed(4);
+      }
+
+      function escapeHTML(str) {
+        return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+
+      function showToast(message, type = 'info') {
+        const banner = document.getElementById('toastBanner');
+        const msgEl = document.getElementById('toastMessage');
+        banner.className = 'rounded-xl px-4 py-3 text-xs sm:text-sm font-medium border transition-all flex items-center justify-between gap-3 ';
+        const map = {
+          success: 'bg-emerald-500/15 border-emerald-500/40 text-emerald-200',
+          warning: 'bg-amber-500/15 border-amber-500/40 text-amber-200',
+          error: 'bg-rose-500/15 border-rose-500/40 text-rose-200',
+          info: 'bg-sky-500/15 border-sky-500/40 text-sky-200',
+        };
+        banner.className += map[type] || map.info;
+        msgEl.textContent = message;
+      }
+
+      function evaluateAssetSupports(asset) {
+        const price = Number(asset.price) || 0;
+        const evaluations = SUPPORT_WEIGHTS.map((sw) => {
+          const levelPrice = Number(asset.pivots?.[sw.key]) || 0;
+          const diffPct = levelPrice > 0 ? ((price - levelPrice) / levelPrice) * 100 : 999;
+          const absDistPct = Math.abs(diffPct);
+          const isReached = price <= levelPrice;
+          const isNear = !isReached && diffPct > 0 && diffPct <= NEAR_THRESHOLD_PCT;
+          return { ...sw, levelPrice, diffPct, absDistPct, isReached, isNear };
+        });
+
+        const reached = evaluations.filter((e) => e.isReached);
+        const near = evaluations.filter((e) => e.isNear);
+
+        let nearest = evaluations[0];
+        if (reached.length > 0) {
+          nearest = reached.reduce((p, c) => (c.levelPrice < p.levelPrice ? c : p));
+        } else if (near.length > 0) {
+          nearest = near.reduce((p, c) => (c.diffPct < p.diffPct ? c : p));
+        } else {
+          nearest = evaluations.reduce((p, c) => (c.absDistPct < p.absDistPct ? c : p));
+        }
+
+        let status = 'LEJOS';
+        if (nearest.isReached) status = 'EN_SOPORTE';
+        else if (nearest.isNear) status = 'CERCA';
+
+        const isRsiLow = Number(asset.rsi) < 40;
+        const isOpportunity = status === 'EN_SOPORTE' || status === 'CERCA' || isRsiLow;
+
+        let priorityRank = 3;
+        if (status === 'EN_SOPORTE') priorityRank = 0;
+        else if (status === 'CERCA') priorityRank = 1;
+        else if (isRsiLow) priorityRank = 2;
+
+        return { evaluations, nearest, status, isRsiLow, isOpportunity, priorityRank };
+      }
+
+      function calculateSuggestedBuy(asset, supportKey) {
+        const segConfig = SEGMENT_CONFIG.find((s) => s.id === asset.segment) || SEGMENT_CONFIG[0];
+        const supConfig = SUPPORT_WEIGHTS.find((sw) => sw.key === supportKey) || SUPPORT_WEIGHTS[0];
+        const healthMult = HEALTH_MULTIPLIERS[asset.health] ?? 0.6;
+        const segmentBudget = state.capital * segConfig.weight;
+        const suggestedUSD = segmentBudget * supConfig.weight * healthMult;
+        const price = Number(asset.price) || 0;
+        const shares = price > 0 ? suggestedUSD / price : 0;
+        return { segConfig, supConfig, healthMult, segmentBudget, suggestedUSD, shares };
+      }
+
+      // =========================================================================
+      // 5. RENDERIZADO
+      // =========================================================================
+      function renderAll() {
+        renderCapitalAndStrategy();
+        renderUniverseTabs();
+        renderAssetsTable();
+        renderOrderCalculator();
+      }
+
+      function renderCapitalAndStrategy() {
+        const grid = document.getElementById('segmentCardsGrid');
+        const supportGrid = document.getElementById('globalSupportBreakdown');
+        const crisisEl = document.getElementById('crisisReserveAmount');
+
+        grid.innerHTML = SEGMENT_CONFIG.map((seg) => {
+          const segAmount = state.capital * seg.weight;
+          const pct = Math.round(seg.weight * 100);
+          const count = state.assets.filter((a) => a.segment === seg.id).length;
+          return `
+            <div class="bg-surface-850/90 border border-surface-800 rounded-xl p-3 flex flex-col justify-between gap-2">
+              <div class="flex items-start justify-between gap-2">
+                <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-semibold border ${seg.badgeClass}">
+                  ${escapeHTML(seg.label)} · ${pct}%
+                </span>
+                <span class="text-[11px] text-slate-500">${count}</span>
+              </div>
+              <div class="text-lg font-bold text-white">${formatUSD(segAmount)}</div>
+              <div class="w-full h-1.5 bg-surface-900 rounded-full overflow-hidden">
+                <div class="h-full ${seg.barClass} rounded-full" style="width: ${pct}%"></div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        crisisEl.textContent = formatUSD(state.capital * 0.35);
+
+        supportGrid.innerHTML = SUPPORT_WEIGHTS.map((sw) => {
+          const total = state.capital * sw.weight;
+          const isCrisis = sw.key === 's4' || sw.key === 's5';
+          return `
+            <div class="bg-surface-900 border ${isCrisis ? 'border-amber-500/35' : 'border-surface-800'} rounded-lg px-3 py-2">
+              <div class="flex items-center justify-between text-[11px]">
+                <span class="font-bold ${isCrisis ? 'text-amber-300' : 'text-emerald-300'}">${sw.label} (${Math.round(sw.weight * 100)}%)</span>
+                <span class="text-slate-400">${sw.tier}</span>
+              </div>
+              <div class="text-sm font-bold text-white mt-0.5">${formatUSD(total)}</div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function renderUniverseTabs() {
+        const container = document.getElementById('universeTabs');
+        container.innerHTML = UNIVERSE_TABS.map((tab) => {
+          const count = tab.id === 'ALL'
+            ? state.assets.length
+            : state.assets.filter((a) => Array.isArray(a.universes) && a.universes.includes(tab.id)).length;
+          const active = state.activeTab === tab.id;
+          return `
+            <button
+              type="button"
+              data-tab-id="${tab.id}"
+              class="universe-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2 cursor-pointer ${
+                active
+                  ? 'bg-emerald-500 text-slate-950 shadow-md shadow-emerald-500/20'
+                  : 'text-slate-300 hover:bg-surface-800 hover:text-white'
+              }"
+            >
+              <span>${escapeHTML(tab.label)}</span>
+              <span class="px-1.5 py-0.5 rounded-md text-[10px] font-bold ${
+                active ? 'bg-slate-950/20 text-slate-950' : 'bg-surface-800 text-slate-400'
+              }">${count}</span>
+            </button>
+          `;
+        }).join('');
+
+        const activeTabObj = UNIVERSE_TABS.find((t) => t.id === state.activeTab) || UNIVERSE_TABS[0];
+        document.getElementById('activeTabHeading').textContent = activeTabObj.label;
+        document.getElementById('activeTabSubtext').textContent = activeTabObj.desc;
+      }
+
+      function getFilteredAssets() {
+        const q = state.searchQuery.trim().toLowerCase();
+        let list = state.assets.filter((asset) => {
+          if (state.activeTab !== 'ALL') {
+            if (!Array.isArray(asset.universes) || !asset.universes.includes(state.activeTab)) return false;
+          }
+          if (state.segmentFilter !== 'ALL' && asset.segment !== state.segmentFilter) return false;
+          if (q && !asset.ticker.toLowerCase().includes(q) && !asset.name.toLowerCase().includes(q)) return false;
+          return true;
+        });
+
+        let enriched = list.map((asset) => {
+          const evalInfo = evaluateAssetSupports(asset);
+          const orderInfo = calculateSuggestedBuy(asset, evalInfo.nearest.key);
+          return { asset, evalInfo, orderInfo };
+        });
+
+        if (state.onlyOpportunities) {
+          enriched = enriched.filter(({ evalInfo }) => evalInfo.isOpportunity);
+        }
+
+        enriched.sort((a, b) => {
+          if (state.sortBy === 'proximity') {
+            if (a.evalInfo.priorityRank !== b.evalInfo.priorityRank) return a.evalInfo.priorityRank - b.evalInfo.priorityRank;
+            return a.evalInfo.nearest.absDistPct - b.evalInfo.nearest.absDistPct;
+          }
+          if (state.sortBy === 'order_desc') return b.orderInfo.suggestedUSD - a.orderInfo.suggestedUSD;
+          if (state.sortBy === 'health_desc') return b.asset.health - a.asset.health;
+          if (state.sortBy === 'rsi_asc') return a.asset.rsi - b.asset.rsi;
+          if (state.sortBy === 'ticker_asc') return a.asset.ticker.localeCompare(b.asset.ticker);
+          return 0;
+        });
+
+        return enriched;
+      }
+
+      function renderAssetsTable() {
+        const tbody = document.getElementById('assetsTableBody');
+        const summary = document.getElementById('radarSummaryText');
+        const enriched = getFilteredAssets();
+
+        summary.textContent = `Mostrando ${enriched.length} activos en esta vista`;
+
+        if (enriched.length === 0) {
+          tbody.innerHTML = `
+            <tr>
+              <td colspan="10" class="py-10 px-4 text-center text-slate-400 text-sm">
+                No hay activos que coincidan con el filtro. Prueba desactivar <strong class="text-slate-200">"Solo oportunidades"</strong> o importa un lote de tickers.
+              </td>
+            </tr>
+          `;
+          return;
+        }
+
+        tbody.innerHTML = enriched.map(({ asset, evalInfo, orderInfo }) => {
+          const isSelected = asset.id === state.selectedAssetId;
+          const segConf = SEGMENT_CONFIG.find((s) => s.id === asset.segment) || SEGMENT_CONFIG[0];
+          const isDK = Array.isArray(asset.universes) && asset.universes.includes('DK');
+          const { nearest, status, isRsiLow } = evalInfo;
+
+          let statusBadge = '';
+          if (status === 'EN_SOPORTE') {
+            statusBadge = `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 whitespace-nowrap">🟢 EN SOPORTE</span>`;
+          } else if (status === 'CERCA') {
+            statusBadge = `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/40 whitespace-nowrap">🟡 CERCA &lt;3%</span>`;
+          } else {
+            statusBadge = `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-slate-800 text-slate-400 border border-slate-700 whitespace-nowrap">⚪ LEJOS</span>`;
+          }
+
+          const distLabel = nearest.diffPct > 0 ? `+${nearest.diffPct.toFixed(1)}%` : `${nearest.diffPct.toFixed(1)}%`;
+
+          return `
+            <tr
+              data-select-asset="${escapeHTML(asset.id)}"
+              class="asset-row transition cursor-pointer ${isSelected ? 'bg-emerald-500/10 hover:bg-emerald-500/15' : 'hover:bg-surface-850/90'}"
+            >
+              <td class="py-2.5 px-3">
+                <div class="flex items-center gap-1.5">
+                  <span class="font-bold text-white">${escapeHTML(asset.ticker)}</span>
+                  ${isDK && state.activeTab === 'DOW' ? '<span class="text-[9px] px-1 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold" title="También es Dividend King">DK</span>' : ''}
+                </div>
+              </td>
+
+              <td class="py-2.5 px-2.5 text-slate-300 truncate max-w-[160px]">${escapeHTML(asset.name)}</td>
+
+              <td class="py-2.5 px-2.5">
+                <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-medium border whitespace-nowrap ${segConf.badgeClass}">
+                  ${escapeHTML(segConf.label)}
+                </span>
+              </td>
+
+              <td class="py-2.5 px-2.5" onclick="event.stopPropagation()">
+                <select
+                  data-inline-health="${escapeHTML(asset.id)}"
+                  class="inline-health-select bg-surface-850 border border-surface-700 rounded-lg px-1.5 py-1 text-[11px] font-bold cursor-pointer focus:outline-none ${
+                    asset.health >= 4 ? 'text-emerald-300' : asset.health === 3 ? 'text-amber-300' : 'text-rose-300'
+                  }"
+                >
+                  ${[5, 4, 3, 2, 1].map((h) => `<option value="${h}" ${asset.health === h ? 'selected' : ''}>${h}/5</option>`).join('')}
+                </select>
+              </td>
+
+              <td class="py-2.5 px-2.5">
+                <span class="font-semibold text-[11px] px-2 py-0.5 rounded-md ${
+                  isRsiLow ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30' : 'text-slate-300 bg-surface-850'
+                }">
+                  ${Number(asset.rsi).toFixed(1)}
+                </span>
+              </td>
+
+              <td class="py-2.5 px-2.5 font-semibold text-white whitespace-nowrap">${formatPrice(asset.price)}</td>
+
+              <td class="py-2.5 px-2.5 text-slate-200 whitespace-nowrap">
+                <span class="font-bold text-xs">${nearest.label}</span> <span class="text-slate-400 text-[11px]">${formatPrice(nearest.levelPrice)}</span>
+              </td>
+
+              <td class="py-2.5 px-2.5 font-semibold whitespace-nowrap ${nearest.isReached ? 'text-emerald-400' : nearest.isNear ? 'text-amber-300' : 'text-slate-400'}">
+                ${distLabel}
+              </td>
+
+              <td class="py-2.5 px-2.5">${statusBadge}</td>
+
+              <td class="py-2.5 px-3 text-right font-bold whitespace-nowrap ${orderInfo.suggestedUSD > 0 ? 'text-emerald-400' : 'text-slate-500'}">
+                ${formatUSD(orderInfo.suggestedUSD)}
+              </td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      function renderOrderCalculator() {
+        const container = document.getElementById('calculatorContent');
+        const badge = document.getElementById('calcBadgeSegment');
+
+        const selected = state.assets.find((a) => a.id === state.selectedAssetId) || state.assets[0];
+        if (!selected) {
+          badge.textContent = '--';
+          container.innerHTML = '<p class="text-xs text-slate-400">Selecciona o agrega un activo.</p>';
+          return;
+        }
+
+        state.selectedAssetId = selected.id;
+        const evalInfo = evaluateAssetSupports(selected);
+        const calc = calculateSuggestedBuy(selected, evalInfo.nearest.key);
+        badge.textContent = selected.ticker;
+
+        const tiersHtml = SUPPORT_WEIGHTS.map((sw) => {
+          const isNearest = sw.key === evalInfo.nearest.key;
+          const levelVal = selected.pivots?.[sw.key] ?? 0;
+          const tierCalc = calculateSuggestedBuy(selected, sw.key);
+          const isCrisis = sw.key === 's4' || sw.key === 's5';
+
+          return `
+            <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl border ${
+              isNearest ? 'bg-emerald-500/10 border-emerald-500/40' : 'bg-surface-850/80 border-surface-800'
+            }">
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-bold w-6 ${isCrisis ? 'text-amber-300' : 'text-emerald-300'}">${sw.label}</span>
+                <input
+                  type="number"
+                  step="0.0001"
+                  data-edit-pivot="${sw.key}"
+                  value="${levelVal}"
+                  class="pivot-inline-input w-24 bg-surface-900 border border-surface-700 focus:border-emerald-500 rounded-lg px-2 py-1 text-xs font-semibold text-white focus:outline-none"
+                />
+              </div>
+              <div class="text-right">
+                <div class="text-xs font-bold text-white">${formatUSD(tierCalc.suggestedUSD)}</div>
+                <div class="text-[10px] text-slate-400">${tierCalc.shares.toFixed(4)} unid.</div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        container.innerHTML = `
+          <div class="bg-surface-850 border border-surface-800 rounded-xl p-3.5 space-y-2.5">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="text-base font-bold text-white">${escapeHTML(selected.ticker)} <span class="text-xs font-normal text-slate-400">· ${escapeHTML(selected.segment)}</span></div>
+                <div class="text-xs text-slate-400">${escapeHTML(selected.name)}</div>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button type="button" id="btnCalcEditAsset" class="px-2.5 py-1 rounded-lg text-[11px] font-medium bg-surface-800 hover:bg-surface-700 text-slate-200 border border-surface-700 cursor-pointer">Editar</button>
+                <button type="button" id="btnCalcDeleteAsset" class="px-2 py-1 rounded-lg text-[11px] font-medium bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/30 cursor-pointer">Eliminar</button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2 pt-2 border-t border-surface-800 text-center">
+              <div class="bg-surface-900 rounded-lg p-2">
+                <div class="text-[10px] text-slate-400">Precio</div>
+                <div class="text-xs font-bold text-white">${formatPrice(selected.price)}</div>
+              </div>
+              <div class="bg-surface-900 rounded-lg p-2">
+                <div class="text-[10px] text-slate-400">RSI</div>
+                <div class="text-xs font-bold ${selected.rsi < 40 ? 'text-emerald-400' : 'text-white'}">${Number(selected.rsi).toFixed(1)}</div>
+              </div>
+              <div class="bg-surface-900 rounded-lg p-2">
+                <div class="text-[10px] text-slate-400">Salud</div>
+                <div class="text-xs font-bold text-sky-300">${selected.health}/5 (${Math.round(calc.healthMult * 100)}%)</div>
+              </div>
+            </div>
+
+            <div class="pt-2 border-t border-surface-800 flex items-baseline justify-between">
+              <div>
+                <div class="text-[10px] uppercase tracking-wider text-slate-400">Orden sugerida (${evalInfo.nearest.label})</div>
+                <div class="text-2xl font-extrabold ${calc.suggestedUSD > 0 ? 'text-emerald-400' : 'text-slate-400'}">${formatUSD(calc.suggestedUSD)}</div>
+              </div>
+              <div class="text-right">
+                <div class="text-[10px] text-slate-400">Acciones / Fracción</div>
+                <div class="text-sm font-bold text-white">${calc.shares.toFixed(4)}</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="text-[11px] text-slate-400 bg-surface-850/60 border border-surface-800 rounded-xl p-3 leading-relaxed">
+            <strong class="text-slate-200">Fórmula:</strong> Capital (${formatUSD(state.capital)}) &times; Segmento (${Math.round(calc.segConfig.weight * 100)}%) &times; Soporte ${evalInfo.nearest.label} (${Math.round(calc.supConfig.weight * 100)}%) &times; Factor Salud ${selected.health}/5 (${Math.round(calc.healthMult * 100)}%).
+          </div>
+
+          <div class="space-y-2">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-semibold text-slate-300">Pivotes editables S1–S5</span>
+              <span class="text-[10px] text-slate-500">Se guarda automático</span>
+            </div>
+            ${tiersHtml}
+          </div>
+        `;
+      }
+
+      // =========================================================================
+      // 6. IMPORTADOR RÁPIDO DE LOTES Y MODAL ACTIVO
+      // =========================================================================
+      function handleBatchImport(e) {
+        e.preventDefault();
+        const raw = document.getElementById('batchTickersInput').value;
+        const segment = document.getElementById('batchSegmentSelect').value;
+        const health = Number(document.getElementById('batchHealthSelect').value) || 4;
+        const rsi = parseFloat(document.getElementById('batchRsiInput').value) || 36.0;
+
+        const tokens = raw
+          .split(/[\s,;]+/)
+          .map((t) => t.trim().toUpperCase())
+          .filter((t) => /^[A-Z0-9.\-]{1,12}$/.test(t));
+
+        const uniqueTokens = [...new Set(tokens)];
+        if (uniqueTokens.length === 0) {
+          showToast('No se detectaron tickers válidos. Usa comas o espacios.', 'warning');
+          return;
+        }
+
+        let added = 0;
+        let tagged = 0;
+
+        for (const ticker of uniqueTokens) {
+          const existing = state.assets.find((a) => a.ticker.toUpperCase() === ticker);
+          if (existing) {
+            if (!Array.isArray(existing.universes)) existing.universes = [];
+            if (!existing.universes.includes('CUSTOM')) {
+              existing.universes.push('CUSTOM');
+              tagged++;
+            }
+          } else {
+            const newItem = {
+              id: `${ticker.toLowerCase()}_${Date.now()}_${Math.floor(Math.random() * 999)}`,
+              ticker,
+              name: `${ticker} (Importado Finviz)`,
+              segment,
+              universes: ['CUSTOM'],
+              price: 100.00,
+              rsi,
+              health,
+              pivots: buildPivots(100.00, 0.08),
+            };
+            state.assets.unshift(newItem);
+            added++;
+          }
+        }
+
+        state.activeTab = 'CUSTOM';
+        saveState();
+        renderAll();
+        document.getElementById('batchModal').classList.add('hidden');
+        document.getElementById('batchForm').reset();
+        showToast(`Lote procesado: ${added} nuevos agregados${tagged > 0 ? `, ${tagged} ya existían y se añadieron a Importados` : ''}.`, 'success');
+      }
+
+      function buildHealthSelector(selected) {
+        const group = document.getElementById('healthSelectorGroup');
+        group.innerHTML = [1, 2, 3, 4, 5].map((h) => `
+          <button
+            type="button"
+            data-health-val="${h}"
+            class="health-choice py-2 rounded-xl text-xs font-bold border transition cursor-pointer ${
+              Number(selected) === h
+                ? 'bg-emerald-500 text-slate-950 border-emerald-400'
+                : 'bg-surface-850 text-slate-300 border-surface-700 hover:border-slate-500'
+            }"
+          >${h}/5 (${Math.round(HEALTH_MULTIPLIERS[h] * 100)}%)</button>
+        `).join('');
+      }
+
+      function openAssetModal(assetId = null) {
+        const modal = document.getElementById('assetModal');
+        const form = document.getElementById('assetForm');
+        form.reset();
+
+        if (assetId) {
+          const a = state.assets.find((x) => x.id === assetId);
+          if (!a) return;
+          document.getElementById('assetModalTitle').textContent = `Editar Activo — ${a.ticker}`;
+          document.getElementById('editAssetId').value = a.id;
+          document.getElementById('inputTicker').value = a.ticker;
+          document.getElementById('inputName').value = a.name;
+          document.getElementById('inputSegment').value = a.segment;
+          document.getElementById('inputPrice').value = a.price;
+          document.getElementById('inputRsi').value = a.rsi;
+          document.getElementById('inputS1').value = a.pivots.s1;
+          document.getElementById('inputS2').value = a.pivots.s2;
+          document.getElementById('inputS3').value = a.pivots.s3;
+          document.getElementById('inputS4').value = a.pivots.s4;
+          document.getElementById('inputS5').value = a.pivots.s5;
+          modalHealthValue = a.health;
+        } else {
+          document.getElementById('assetModalTitle').textContent = 'Agregar Nuevo Activo';
+          document.getElementById('editAssetId').value = '';
+          document.getElementById('inputRsi').value = '38.0';
+          modalHealthValue = 4;
+        }
+
+        buildHealthSelector(modalHealthValue);
+        modal.classList.remove('hidden');
+      }
+
+      function handleAssetSubmit(e) {
+        e.preventDefault();
+        const editId = document.getElementById('editAssetId').value.trim();
+        const ticker = document.getElementById('inputTicker').value.trim().toUpperCase();
+        const name = document.getElementById('inputName').value.trim();
+        const segment = document.getElementById('inputSegment').value;
+        const price = parseFloat(document.getElementById('inputPrice').value);
+        const rsi = parseFloat(document.getElementById('inputRsi').value);
+        const pivots = {
+          s1: parseFloat(document.getElementById('inputS1').value),
+          s2: parseFloat(document.getElementById('inputS2').value),
+          s3: parseFloat(document.getElementById('inputS3').value),
+          s4: parseFloat(document.getElementById('inputS4').value),
+          s5: parseFloat(document.getElementById('inputS5').value),
+        };
+
+        if (editId) {
+          const existing = state.assets.find((a) => a.id === editId);
+          if (existing) {
+            Object.assign(existing, { ticker, name, segment, price, rsi, health: modalHealthValue, pivots });
+          }
+          showToast(`Activo ${ticker} actualizado.`, 'success');
+        } else {
+          const newAsset = {
+            id: `${ticker.toLowerCase()}_${Date.now()}`,
+            ticker,
+            name,
+            segment,
+            universes: ['CUSTOM'],
+            price,
+            rsi,
+            health: modalHealthValue,
+            pivots,
+          };
+          state.assets.unshift(newAsset);
+          state.selectedAssetId = newAsset.id;
+          state.activeTab = 'CUSTOM';
+          showToast(`Activo ${ticker} agregado a Importados / Personal.`, 'success');
+        }
+
+        saveState();
+        renderAll();
+        document.getElementById('assetModal').classList.add('hidden');
+      }
+
+      // =========================================================================
+      // 7. ACTUALIZACIÓN DE PRECIOS: COINGECKO (SIN LLAVE) Y FINNHUB (OPCIONAL)
+      // =========================================================================
+      async function syncCryptoPrices() {
+        const statusEl = document.getElementById('apiSyncStatus');
+        statusEl.textContent = 'Actualizando criptomonedas desde CoinGecko...';
+        try {
+          const ids = Object.values(COINGECKO_MAP).join(',');
+          const res = await fetch(`https://api.coingecko.com/api/v3/simple/price?ids=${encodeURIComponent(ids)}&vs_currencies=usd`);
+          if (!res.ok) throw new Error('Respuesta no válida');
+          const data = await res.json();
+          let count = 0;
+          for (const asset of state.assets) {
+            const cgId = COINGECKO_MAP[asset.ticker.toUpperCase()];
+            if (cgId && typeof data?.[cgId]?.usd === 'number') {
+              asset.price = data[cgId].usd;
+              count++;
+            }
+          }
+          saveState();
+          renderAll();
+          statusEl.textContent = `Criptos actualizadas: ${count} activos vía CoinGecko.`;
+          showToast(`Se actualizaron ${count} precios cripto en vivo.`, 'success');
+        } catch (err) {
+          statusEl.textContent = 'No se pudo conectar con CoinGecko en este momento.';
+          showToast('Error al consultar CoinGecko.', 'error');
+        }
+      }
+
+      async function syncActiveTabFinnhub() {
+        const apiKey = document.getElementById('apiKeyInput').value.trim();
+        const statusEl = document.getElementById('apiSyncStatus');
+        state.apiKey = apiKey;
+        saveState();
+
+        if (!apiKey) {
+          statusEl.textContent = 'Pega tu Finnhub API Key para consultar acciones y ETFs.';
+          showToast('Falta ingresar tu API Key de Finnhub.', 'warning');
+          return;
+        }
+
+        const targets = getFilteredAssets()
+          .map((e) => e.asset)
+          .filter((a) => !COINGECKO_MAP[a.ticker.toUpperCase()])
+          .slice(0, 20);
+
+        statusEl.textContent = `Consultando ${targets.length} activos en Finnhub...`;
+        let updated = 0;
+        for (const asset of targets) {
+          try {
+            const res = await fetch(`https://finnhub.io/api/v1/quote?symbol=${encodeURIComponent(asset.ticker)}&token=${encodeURIComponent(apiKey)}`);
+            if (res.ok) {
+              const data = await res.json();
+              if (typeof data?.c === 'number' && data.c > 0) {
+                asset.price = data.c;
+                updated++;
+              }
+            }
+          } catch (_) {}
+        }
+
+        saveState();
+        renderAll();
+        statusEl.textContent = `Finnhub actualizó ${updated} de ${targets.length} activos.`;
+        showToast(`Se actualizaron ${updated} precios desde Finnhub.`, updated > 0 ? 'success' : 'warning');
+      }
+
+      // =========================================================================
+      // 8. EVENTOS
+      // =========================================================================
+      function bindEvents() {
+        const capInput = document.getElementById('capitalInput');
+        capInput.value = state.capital;
+        capInput.addEventListener('input', (e) => {
+          const val = parseFloat(e.target.value);
+          state.capital = !isNaN(val) && val > 0 ? val : 0;
+          saveState();
+          renderCapitalAndStrategy();
+          renderAssetsTable();
+          renderOrderCalculator();
+        });
+
+        document.querySelectorAll('.quick-cap-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const amount = Number(btn.getAttribute('data-quick-capital')) || 1000;
+            capInput.value = amount;
+            state.capital = amount;
+            saveState();
+            renderCapitalAndStrategy();
+            renderAssetsTable();
+            renderOrderCalculator();
+          });
+        });
+
+        document.getElementById('universeTabs').addEventListener('click', (e) => {
+          const btn = e.target.closest('.universe-tab-btn');
+          if (!btn) return;
+          state.activeTab = btn.getAttribute('data-tab-id');
+          saveState();
+          renderUniverseTabs();
+          renderAssetsTable();
+        });
+
+        const toggle = document.getElementById('onlyOpportunitiesToggle');
+        toggle.checked = Boolean(state.onlyOpportunities);
+        toggle.addEventListener('change', (e) => {
+          state.onlyOpportunities = e.target.checked;
+          saveState();
+          renderAssetsTable();
+        });
+
+        const search = document.getElementById('searchInput');
+        search.value = state.searchQuery || '';
+        search.addEventListener('input', (e) => {
+          state.searchQuery = e.target.value;
+          saveState();
+          renderAssetsTable();
+        });
+
+        const segSelect = document.getElementById('segmentFilterSelect');
+        segSelect.value = state.segmentFilter || 'ALL';
+        segSelect.addEventListener('change', (e) => {
+          state.segmentFilter = e.target.value;
+          saveState();
+          renderAssetsTable();
+        });
+
+        const sortSelect = document.getElementById('sortBySelect');
+        sortSelect.value = state.sortBy || 'proximity';
+        sortSelect.addEventListener('change', (e) => {
+          state.sortBy = e.target.value;
+          saveState();
+          renderAssetsTable();
+        });
+
+        // Delegación en tabla: selección de fila y edición de salud inline
+        const tbody = document.getElementById('assetsTableBody');
+        tbody.addEventListener('click', (e) => {
+          if (e.target.closest('.inline-health-select')) return;
+          const row = e.target.closest('.asset-row');
+          if (row) {
+            state.selectedAssetId = row.getAttribute('data-select-asset');
+            saveState();
+            renderAssetsTable();
+            renderOrderCalculator();
+          }
+        });
+
+        tbody.addEventListener('change', (e) => {
+          const sel = e.target.closest('.inline-health-select');
+          if (!sel) return;
+          const id = sel.getAttribute('data-inline-health');
+          const asset = state.assets.find((a) => a.id === id);
+          if (asset) {
+            asset.health = Number(sel.value);
+            saveState();
+            renderAssetsTable();
+            renderOrderCalculator();
+          }
+        });
+
+        // Delegación en calculadora: editar pivotes inline, editar o eliminar activo
+        const calcContainer = document.getElementById('calculatorContent');
+        calcContainer.addEventListener('input', (e) => {
+          const input = e.target.closest('.pivot-inline-input');
+          if (!input) return;
+          const key = input.getAttribute('data-edit-pivot');
+          const val = parseFloat(input.value);
+          const selected = state.assets.find((a) => a.id === state.selectedAssetId);
+          if (selected && !isNaN(val) && val > 0) {
+            selected.pivots[key] = val;
+            saveState();
+            renderAssetsTable();
+          }
+        });
+
+        calcContainer.addEventListener('click', (e) => {
+          if (e.target.id === 'btnCalcEditAsset') {
+            openAssetModal(state.selectedAssetId);
+          } else if (e.target.id === 'btnCalcDeleteAsset') {
+            const target = state.assets.find((a) => a.id === state.selectedAssetId);
+            state.assets = state.assets.filter((a) => a.id !== state.selectedAssetId);
+            state.selectedAssetId = state.assets[0]?.id || null;
+            saveState();
+            renderAll();
+            if (target) showToast(`Se eliminó ${target.ticker}.`, 'info');
+          }
+        });
+
+        // Modales
+        const batchModal = document.getElementById('batchModal');
+        document.getElementById('btnOpenBatchModal').addEventListener('click', () => batchModal.classList.remove('hidden'));
+        document.getElementById('btnCloseBatchModal').addEventListener('click', () => batchModal.classList.add('hidden'));
+        document.getElementById('btnCancelBatchModal').addEventListener('click', () => batchModal.classList.add('hidden'));
+        document.getElementById('batchForm').addEventListener('submit', handleBatchImport);
+
+        const assetModal = document.getElementById('assetModal');
+        document.getElementById('btnOpenAddModal').addEventListener('click', () => openAssetModal(null));
+        document.getElementById('btnCloseAssetModal').addEventListener('click', () => assetModal.classList.add('hidden'));
+        document.getElementById('btnCancelAssetModal').addEventListener('click', () => assetModal.classList.add('hidden'));
+        document.getElementById('assetForm').addEventListener('submit', handleAssetSubmit);
+
+        document.getElementById('healthSelectorGroup').addEventListener('click', (e) => {
+          const btn = e.target.closest('.health-choice');
+          if (btn) {
+            modalHealthValue = Number(btn.getAttribute('data-health-val'));
+            buildHealthSelector(modalHealthValue);
+          }
+        });
+
+        const settingsModal = document.getElementById('settingsModal');
+        document.getElementById('btnOpenSettingsModal').addEventListener('click', () => {
+          document.getElementById('apiKeyInput').value = state.apiKey || '';
+          document.getElementById('apiSyncStatus').textContent = '';
+          settingsModal.classList.remove('hidden');
+        });
+        document.getElementById('btnCloseSettingsModal').addEventListener('click', () => settingsModal.classList.add('hidden'));
+        document.getElementById('btnDoneSettingsModal').addEventListener('click', () => settingsModal.classList.add('hidden'));
+        document.getElementById('btnSyncCryptoOnly').addEventListener('click', syncCryptoPrices);
+        document.getElementById('btnSyncStocksApi').addEventListener('click', syncActiveTabFinnhub);
+
+        document.getElementById('btnResetDefaults').addEventListener('click', () => {
+          state = createDefaultState();
+          capInput.value = state.capital;
+          toggle.checked = false;
+          search.value = '';
+          segSelect.value = 'ALL';
+          sortSelect.value = 'proximity';
+          saveState();
+          renderAll();
+          settingsModal.classList.add('hidden');
+          showToast('Universo base y capital de $1,000 restaurados.', 'success');
+        });
+
+        document.getElementById('btnCloseToast').addEventListener('click', () => {
+          document.getElementById('toastBanner').classList.add('hidden');
+        });
+      }
+
+      document.addEventListener('DOMContentLoaded', () => {
+        bindEvents();
+        renderAll();
+      });
+    })();
+  </script>
+</body>
+</html>
